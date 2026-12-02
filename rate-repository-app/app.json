@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "rate-repository-app",
-    "slug": "rate-repository-app",
+    "slug": "mariana",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -24,6 +24,18 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ffd48a53-f28a-4258-9b75-94a716acae0a"
+      }
+    },
+    "owner": "mar07s-team",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/ffd48a53-f28a-4258-9b75-94a716acae0a"
     }
   }
 }
