@@ -69,6 +69,7 @@ const RepositoryListHeader = ({
 export const RepositoryListContainer = ({
   repositories,
   onPressItem,
+  onEndReached,
   selectedOrder,
   onOrderChange,
   searchKeyword,
@@ -82,6 +83,8 @@ export const RepositoryListContainer = ({
     <FlatList
       data={repositoryNodes}
       ItemSeparatorComponent={ItemSeparator}
+      onEndReached={onEndReached}
+      onEndReachedThreshold={0.5}
       ListHeaderComponent={
         onOrderChange ? (
           <RepositoryListHeader
@@ -107,7 +110,8 @@ const RepositoryList = () => {
   const [searchKeyword, setSearchKeyword] = useState('');
   const [debouncedSearchKeyword] = useDebounce(searchKeyword, 500);
 
-  const { repositories } = useRepositories({
+  const { repositories, fetchMore } = useRepositories({
+    first: 8,
     ...ORDER_OPTIONS[selectedOrder],
     searchKeyword: debouncedSearchKeyword,
   });
@@ -116,6 +120,7 @@ const RepositoryList = () => {
   return (
     <RepositoryListContainer
       repositories={repositories}
+      onEndReached={fetchMore}
       selectedOrder={selectedOrder}
       onOrderChange={setSelectedOrder}
       searchKeyword={searchKeyword}
