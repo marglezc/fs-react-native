@@ -1,4 +1,4 @@
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, ScrollView } from 'react-native';
 import { Link } from 'react-router-native';
 import Constants from 'expo-constants';
 import Text from './Text';
@@ -8,6 +8,8 @@ const styles = StyleSheet.create({
   container: {
     paddingTop: Constants.statusBarHeight,
     backgroundColor: theme.colors.appBarBackground,
+  },
+  scrollContent: {
     flexDirection: 'row',
   },
   tab: {
@@ -29,8 +31,10 @@ const AppBarTab = ({ title, to }) => {
 const AppBar = () => {
   return (
     <View style={styles.container}>
-      <AppBarTab title="Repositories" to="/" />
-      <AppBarTab title="Sign in" to="/signin" />
+      <ScrollView horizontal contentContainerStyle={styles.scrollContent}>
+        <AppBarTab title="Repositories" to="/" />
+        <AppBarTab title="Sign in" to="/signin" />
+      </ScrollView>
     </View>
   );
 };
