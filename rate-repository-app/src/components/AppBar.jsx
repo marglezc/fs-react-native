@@ -58,7 +58,10 @@ const AppBar = () => {
       <ScrollView horizontal contentContainerStyle={styles.scrollContent}>
         <AppBarTab title="Repositories" to="/" />
         {data?.me ? (
-          <AppBarTab title="Sign out" onPress={handleSignOut} />
+          <>
+            <AppBarTab title="Create a review" to="/create-review" />
+            <AppBarTab title="Sign out" onPress={handleSignOut} />
+          </>
         ) : (
           <AppBarTab title="Sign in" to="/signin" />
         )}
