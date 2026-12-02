@@ -1,4 +1,5 @@
-import { View, StyleSheet, Pressable } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import { Link } from 'react-router-native';
 import Constants from 'expo-constants';
 import Text from './Text';
 import theme from '../theme';
@@ -15,20 +16,21 @@ const styles = StyleSheet.create({
   },
 });
 
-const AppBarTab = ({ title }) => {
+const AppBarTab = ({ title, to }) => {
   return (
-    <Pressable style={styles.tab}>
+    <Link to={to} style={styles.tab}>
       <Text color="textWhite" fontWeight="bold" fontSize="subheading">
         {title}
       </Text>
-    </Pressable>
+    </Link>
   );
 };
 
 const AppBar = () => {
   return (
     <View style={styles.container}>
-      <AppBarTab title="Repositories" />
+      <AppBarTab title="Repositories" to="/" />
+      <AppBarTab title="Sign in" to="/signin" />
     </View>
   );
 };
