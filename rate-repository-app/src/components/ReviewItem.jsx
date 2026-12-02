@@ -1,4 +1,4 @@
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Pressable } from 'react-native';
 import { format } from 'date-fns';
 import Text from './Text';
 import theme from '../theme';
@@ -7,6 +7,7 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: theme.colors.textWhite,
     padding: 15,
+    gap: 15,
   },
   row: {
     flexDirection: 'row',
@@ -25,9 +26,31 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: 4,
   },
+  actionsRow: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  actionButton: {
+    flex: 1,
+    borderRadius: 4,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  viewButton: {
+    backgroundColor: theme.colors.primary,
+  },
+  deleteButton: {
+    backgroundColor: theme.colors.error,
+  },
 });
 
-const ReviewItem = ({ review, title }) => {
+const ReviewItem = ({
+  review,
+  title,
+  showActions = false,
+  onViewRepository,
+  onDeleteReview,
+}) => {
   const formattedDate = format(new Date(review.createdAt), 'dd MMM yyyy');
   const heading = title ?? review.user?.username;
 
@@ -47,6 +70,26 @@ const ReviewItem = ({ review, title }) => {
           <Text>{review.text}</Text>
         </View>
       </View>
+      {showActions && (
+        <View style={styles.actionsRow}>
+          <Pressable
+            style={[styles.actionButton, styles.viewButton]}
+            onPress={onViewRepository}
+          >
+            <Text color="textWhite" fontWeight="bold">
+              View repository
+            </Text>
+          </Pressable>
+          <Pressable
+            style={[styles.actionButton, styles.deleteButton]}
+            onPress={onDeleteReview}
+          >
+            <Text color="textWhite" fontWeight="bold">
+              Delete review
+            </Text>
+          </Pressable>
+        </View>
+      )}
     </View>
   );
 };
